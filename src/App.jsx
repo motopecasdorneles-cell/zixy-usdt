@@ -1058,3 +1058,9 @@ export default function App() {
         </section>
 
   ({/* Aba 1: Carteira */})
+</main>
+    </div>
+  );
+}
+
+export default App;
