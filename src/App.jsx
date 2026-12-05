@@ -49,7 +49,7 @@ const INITIAL_USERS = [
     balance: 480.00,
     totpSecret: 'KBSWY3DPEHPK3PXQ',
     totpEnabled: true,
-    invitedBy: 'ZIXY-2026',
+    invitedBy: '',
     joinedAt: '2026-01-15',
   },
   {
@@ -66,7 +66,7 @@ const INITIAL_USERS = [
 ];
 
 const INITIAL_INVITES = [
-  { code: 'ZIXY-2026', email: '', usedBy: 'lucas.silva@gmail.com', createdAt: '2026-01-10' },
+  { code: '', email: '', usedBy: 'lucas.silva@gmail.com', createdAt: '2026-01-10' },
   { code: 'AMIGO-VIP', email: '', usedBy: 'mariana.costa@gmail.com', createdAt: '2026-01-12' },
   { code: 'ZIXY-9041', email: '', usedBy: null, createdAt: '2026-02-01' },
 ];
@@ -844,7 +844,7 @@ export default function App() {
                   type="text"
                   value={inviteCode}
                   onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-                  placeholder="Ex: ZIXY-2026"
+                  placeholder="Ex: "
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm font-mono uppercase text-white"
                 />
               </div>
