@@ -1058,6 +1058,116 @@ export default function App() {
         </section>
 
   ({/* Aba 1: Carteira */})
+        <div className="space-y-4 mt-4">
+          <div className="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('receive')}
+              className={`py-2.5 px-3 rounded-xl font-bold text-xs border transition ${
+                activeTab === 'receive'
+                  ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                  : 'bg-slate-900 text-slate-200 border-slate-800 hover:bg-slate-800'
+              }`}
+            >
+              Receber
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('pay')}
+              className={`py-2.5 px-3 rounded-xl font-bold text-xs border transition ${
+                activeTab === 'pay'
+                  ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                  : 'bg-slate-900 text-slate-200 border-slate-800 hover:bg-slate-800'
+              }`}
+            >
+              Pagar
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('transfer')}
+              className={`py-2.5 px-3 rounded-xl font-bold text-xs border transition ${
+                activeTab === 'transfer'
+                  ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                  : 'bg-slate-900 text-slate-200 border-slate-800 hover:bg-slate-800'
+              }`}
+            >
+              Transferir
+            </button>
+          </div>
+
+          {(() => {
+            const userCode = `ZIXY:${currentUser.id}:${currentUser.email}`;
+            const matrix = Array.from({ length: 11 }, (_, r) =>
+              Array.from({ length: 11 }, (_, c) => {
+                const seed = userCode.charCodeAt((r * 11 + c) % userCode.length) + r * 7 + c * 13;
+                const isCorner = (r < 3 && c < 3) || (r < 3 && c > 7) || (r > 7 && c < 3);
+                if (isCorner) {
+                  const border = r === 0 || r === 2 || r === 7 || r === 10 || c === 0 || c === 2 || c === 7 || c === 10;
+                  const center = (r === 1 && c === 1) || (r === 1 && c === 9) || (r === 9 && c === 1);
+                  return border || center;
+                }
+                return seed % 2 === 0;
+              })
+            );
+
+            return (
+              <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                    {activeTab === 'pay' ? 'Pagar com Código / Linha Digitável' : activeTab === 'transfer' ? 'Transferir Saldo (Taxa 0.5%)' : 'Receber — QR Code & Linha Digitável'}
+                  </span>
+                  <span className="text-[11px] font-mono text-slate-400">ID: {currentUser.id}</span>
+                </div>
+
+                {(!activeTab || activeTab === 'wallet' || activeTab === 'receive') && (
+                  <div className="flex flex-col sm:flex-row items-center gap-4">
+                    <div className="bg-white p-2.5 rounded-xl shrink-0">
+                      <div className="grid grid-cols-11 gap-0.5 w-28 h-28">
+                        {matrix.flat().map((filled, idx) => (
+                          <span
+                            key={idx}
+                            className={`block w-full h-full ${filled ? 'bg-slate-950' : 'bg-white'}`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex-1 w-full space-y-2">
+                      <label className="block text-xs text-slate-400">Linha digitável do seu endereço único</label>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          readOnly
+                          value={userCode}
+                          className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-slate-200"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => navigator.clipboard?.writeText(userCode)}
+                          className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white shrink-0"
+                        >
+                          Copiar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {(activeTab === 'pay' || activeTab === 'transfer') && (
+                  <div className="space-y-2">
+                    <label className="block text-xs text-slate-400">
+                      Cole a linha digitável ou endereço do destinatário
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Ex.: ZIXY:usr-lucas:lucas.silva@gmail.com"
+                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-white"
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+        </div>
 </main>
     </div>
   );
