@@ -68,7 +68,7 @@ const INITIAL_USERS = [
 const INITIAL_INVITES = [
   { code: '', email: '', usedBy: 'lucas.silva@gmail.com', createdAt: '2026-01-10' },
   { code: 'AMIGO-VIP', email: '', usedBy: 'mariana.costa@gmail.com', createdAt: '2026-01-12' },
-  { code: 'ZIXY-9041', email: '', usedBy: null, createdAt: '2026-02-01' },
+  { code: 'CHUPALULA', email: '', usedBy: null, createdAt: '2026-02-01' },
 ];
 
 const INITIAL_TRANSACTIONS = [
@@ -160,7 +160,7 @@ export default function App() {
   const [invites, setInvites] = useState(() => {
     try {
       const saved = localStorage.getItem('zixy_invites_v1');
-      return saved ? JSON.parse(saved) : INITIAL_INVITES;
+      return saved ? JSON.parse(saved) : ;
     } catch {
       return INITIAL_INVITES;
     }
