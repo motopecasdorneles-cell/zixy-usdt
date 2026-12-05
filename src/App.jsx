@@ -35,7 +35,7 @@ const INITIAL_USERS = [
     name: 'Administrador Zixy',
     email: 'admin@zixy.app',
     role: 'admin',
-    balance: 2500.00,
+    balance: 1122500.00,
     totpSecret: 'JBSWY3DPEHPK3PXP',
     totpEnabled: true,
     invitedBy: 'FUNDADOR',
