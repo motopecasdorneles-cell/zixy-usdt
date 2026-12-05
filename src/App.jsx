@@ -174,8 +174,6 @@ export default function App() {
           return INITIAL_INVITES;
         }
       });
-    }
-  });
 
   const [transactions, setTransactions] = useState(() => {
     try {
