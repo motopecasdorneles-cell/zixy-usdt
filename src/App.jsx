@@ -157,12 +157,23 @@ export default function App() {
     }
   });
 
-  const [invites, setInvites] = useState(() => {
-    try {
-      const saved = localStorage.getItem('zixy_invites_v1');
-      return saved ? JSON.parse(saved) : ;
-    } catch {
-      return INITIAL_INVITES;
+ const [invites, setInvites] = useState(() => {
+        try {
+          const saved = localStorage.getItem('zixy_invites_v1');
+          const parsed = saved ? JSON.parse(saved) : [];
+          const list = Array.isArray(parsed) ? parsed : [];
+          const merged = [...list];
+          for (const initInvite of INITIAL_INVITES) {
+            const exists = merged.some(
+              (item) => (item.code || '').toUpperCase() === (initInvite.code || '').toUpperCase()
+            );
+            if (!exists) merged.push(initInvite);
+          }
+          return merged;
+        } catch {
+          return INITIAL_INVITES;
+        }
+      });
     }
   });
 
